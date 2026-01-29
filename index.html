@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Royal Princess Collection — Temis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Helvetica Neue",sans-serif;
+  background:#f6f1ec;
+  color:#2e2e2e;
+  text-align:center;
+}
+
+section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:30px 20px;
+}
+
+h1{
+  font-family:serif;
+  font-size:2.2rem;
+  margin-bottom:12px;
+}
+
+p{
+  font-size:1rem;
+  line-height:1.6;
+  max-width:320px;
+}
+
+button{
+  margin-top:30px;
+  padding:14px 36px;
+  background:#8b6f5a;
+  color:#fff;
+  border:none;
+  border-radius:30px;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+.hidden{
+  display:none;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:22px;
+  width:100%;
+  max-width:900px;
+  padding-top:30px;
+}
+
+.card{
+  perspective:1200px;
+}
+
+.card-inner{
+  height:270px;
+  transform-style:preserve-3d;
+  transition:transform 0.9s ease;
+  position:relative;
+}
+
+.card.flipped .card-inner{
+  transform:rotateY(180deg);
+}
+
+.face{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  border-radius:14px;
+}
+
+.front{
+  background:linear-gradient(135deg,#cbb6a6,#e6d5c8);
+  border:2px solid #d6bfae;
+}
+
+.back{
+  background:#fff;
+  transform:rotateY(180deg);
+  padding:10px;
+}
+
+.back img{
+  width:100%;
+  height:165px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.back h3{
+  font-family:serif;
+  margin:8px 0 4px;
+  font-size:1rem;
+}
+
+.back p{
+  font-size:0.8rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Screen 1 -->
+<section id="screen1">
+  <h1>Are you ready?</h1>
+  <p>To step into a kingdom where every shine tells a story.</p>
+  <button onclick="next('screen1','screen2')">Yes, I’m Ready</button>
+</section>
+
+<!-- Screen 2 -->
+<section id="screen2" class="hidden">
+  <p>We all grew up with our princesses.<br>
+  They shaped how we dreamed.<br>
+  How we imagined elegance.</p>
+  <button onclick="next('screen2','screen3')">Continue</button>
+</section>
+
+<!-- Screen 3 -->
+<section id="screen3" class="hidden">
+  <h1>The Royal Princess Collection</h1>
+  <p>This is not just jewelry.<br>
+  This is identity, reimagined.</p>
+  <button onclick="next('screen3','screen4')">Reveal the Collection</button>
+</section>
+
+<!-- Screen 4 -->
+<section id="screen4" class="hidden">
+  <h1>The Princess Cards of Temis</h1>
+
+  <div class="cards">
+
+    <!-- Ariel -->
+    <div class="card" onclick="this.classList.toggle('flipped')">
+      <div class="card-inner">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="images/ariel.jpg">
+          <h3>Ariel</h3>
+          <p>Drawn to freedom and depth.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Moana -->
+    <div class="card" onclick="this.classList.toggle('flipped')">
+      <div class="card-inner">
+        <div class="face front"></div>
+        <div class="face back">
+          <img src="images/moana.jpg">
+          <h3>Moana</h3>
+          <p>Guided by courage and purpose.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Repeat same block for Cinderella, Anna, Elsa, Snow White, Jasmine, Sleeping Beauty, Belle, Tinkerbell, Rapunzel -->
+
+  </div>
+</section>
+
+<script>
+function next(current,next){
+  document.getElementById(current).classList.add("hidden");
+  document.getElementById(next).classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
